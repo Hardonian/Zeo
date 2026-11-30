@@ -35,9 +35,9 @@
     "@controlplane/contracts": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^5.3.3",
-    "vitest": "^5.0.1",
+    "vitest": "^5.1.2",
     "eslint": "^8.55.0"
   },
   "peerDependencies": {
