@@ -85,11 +85,11 @@
     "@eslint/js": "^9.10.0",
     "esbuild": "^0.28.2",
     "eslint": "^9.10.0",
-    "globals": "^17.13.0",
+    "globals": "^17.14.0",
     "js-yaml": "^5.5.0",
     "typescript": "^5.6.3",
-    "typescript-eslint": "^8.72.1",
-    "vitest": "^5.0.1"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   },
   "keywords": [
     "decision-intelligence",
