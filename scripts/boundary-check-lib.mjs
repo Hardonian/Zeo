@@ -55,7 +55,7 @@ export function scanFileForBoundaryViolations({ filePath, source, repoRoot, webR
 
     if (isUseClient) {
       const normalized = specifier.startsWith('node:') ? specifier.slice(5) : specifier;
-      if (forbiddenNodeInClient.has(normalized)) {
+      if (forbiddenNodeInClient.has(normalized.split('/')[0])) {
         addViolation(violations, repoRoot, filePath, 'client-imports-node-builtin', specifier);
       }
     }
