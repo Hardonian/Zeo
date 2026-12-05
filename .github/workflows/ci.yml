@@ -104,6 +104,8 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm run ci:install
+      - name: Test boundary enforcement
+        run: node --test scripts/boundary-check.test.mjs
       - name: Enforce runtime boundaries
         run: |
           set -o pipefail
