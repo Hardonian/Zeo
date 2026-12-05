@@ -193,8 +193,8 @@ jobs:
         run: pnpm doctor
       - name: Build Web
         run: pnpm -C apps/web build
-      - name: Build CLI
-        run: pnpm -C apps/cli build
+      - name: Build CLI and runtime dependencies
+        run: pnpm -r --filter @zeo/cli... build
       - name: MCP smoke client example
         run: |
           set -o pipefail
