@@ -58,3 +58,6 @@ htmlcov/
 
 # Regenerable build artifacts (do not track)
 .turbo/
+.zeo/
+parity-fixture.json
+*.processing
