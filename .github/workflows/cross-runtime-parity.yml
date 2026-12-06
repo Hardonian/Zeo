@@ -1,0 +1,22 @@
+name: Cross-Runtime Ed25519 Parity (Zeo -> argon-engine)
+on: [push, pull_request]
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Emit & self-verify Ed25519 parity fixture (Node 24 native TS)
+        run: node scripts/emit-parity-fixture.ts /tmp/parity-fixture.json
+      - name: Verify wire-format invariants (64B sig, 32B Ed25519 pubkey, 64-hex SHA256)
+        run: |
+          node -e "
+            const f = JSON.parse(require('fs').readFileSync('/tmp/parity-fixture.json', 'utf8'));
+            if (!f.nodeVerified) process.exit(1);
+            if (f.signatureHex.length !== 128) process.exit(1);
+            if (f.rawPublicKeyHex.length !== 64) process.exit(1);
+            if (f.canonicalSha256.length !== 64) process.exit(1);
+            console.log('[CI PARITY OK]', f.subjectName);
+          "
