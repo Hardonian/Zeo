@@ -26,7 +26,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "pnpm --filter @zeo/reality build && tsc --noEmit",
-    "test": "vitest run",
+    "test": "pnpm -r --filter @zeo/eval^... build && vitest run",
     "eval:quant": "tsx scripts/quant-eval.ts",
     "eval:planner": "tsx scripts/planner-eval.ts"
   },

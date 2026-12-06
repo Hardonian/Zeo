@@ -104,6 +104,8 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm run ci:install
+      - name: Test boundary enforcement
+        run: node --test scripts/boundary-check.test.mjs
       - name: Enforce runtime boundaries
         run: |
           set -o pipefail
@@ -191,8 +193,8 @@ jobs:
         run: pnpm doctor
       - name: Build Web
         run: pnpm -C apps/web build
-      - name: Build CLI
-        run: pnpm -C apps/cli build
+      - name: Build CLI and smoke runtime dependencies
+        run: pnpm -r --filter @zeo/cli... --filter @zeo/policy... --filter @zeo/analysis... build
       - name: MCP smoke client example
         run: |
           set -o pipefail

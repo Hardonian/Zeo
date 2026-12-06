@@ -71,9 +71,15 @@ importers:
       '@zeo/jobs':
         specifier: workspace:*
         version: link:../../packages/jobs
+      '@zeo/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
       '@zeo/ledger':
         specifier: workspace:*
         version: link:../../packages/ledger
+      '@zeo/mcp-server':
+        specifier: workspace:*
+        version: link:../../packages/mcp-server
       '@zeo/mesh':
         specifier: workspace:*
         version: link:../../packages/mesh
