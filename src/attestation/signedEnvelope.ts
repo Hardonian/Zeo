@@ -2,7 +2,7 @@
 // Ed25519 DSSE-style signing & verification for Zeo attestations (zero native deps on Termux).
 
 import { generateKeyPairSync, sign, verify, type KeyObject } from 'node:crypto';
-import { canonicalizeJson, type ZeoAttestationStatement } from './jcsAttestation.js';
+import { canonicalizeJson, type ZeoAttestationStatement } from './jcsAttestation.ts';
 
 export interface SignedZeoEnvelope {
   readonly payloadType: 'application/vnd.in-toto+json';
