@@ -8309,7 +8309,7 @@ snapshots:
       postcss-load-config: 6.0.1(jiti@2.7.0)(postcss@8.5.34)
       resolve-from: 5.0.0
       rollup: 4.70.0
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
       sucrase: 3.35.1
       tinyexec: 1.5.0
       tinyglobby: 0.2.17

@@ -165,14 +165,9 @@ export class CodeParserService {
           'typescript',
           'jsx',
           'decorators-legacy',
-          'classProperties',
-          'asyncGenerators',
+          // Standard ECMAScript syntax is enabled by default in Babel 8.
           'functionBind',
           'exportDefaultFrom',
-          'exportNamespaceFrom',
-          'dynamicImport',
-          'nullishCoalescingOperator',
-          'optionalChaining',
         ],
       });
 
