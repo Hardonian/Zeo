@@ -619,6 +619,14 @@ async function main(): Promise<void> {
       console.error("Usage: zeo replay <run_id|path|examples/<name>> [--report-out <dir>] [--case <id>] [--json]");
       process.exit(1);
     }
+    // Legacy execution snapshots and DEK journal entries share the run_ prefix.
+    if (requested.startsWith("run_")) {
+      const { loadSnapshot } = await import("@zeo/core");
+      if (loadSnapshot(requested)) {
+        const { runTrustReplayCommand } = await import("./trust-cli.js");
+        process.exit(await runTrustReplayCommand(requested, argv.includes("--json")));
+      }
+    }
     // v2.0: DEK-based deterministic replay for journal entries
     if (requested.startsWith("run_")) {
       const mod = await import("./dek-replay-cli.js");
